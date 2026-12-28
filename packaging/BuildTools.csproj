@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Only downloads makeappx and makepri from NuGet, so that no Windows SDK has to be installed. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7705" ExcludeAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!-- The package may also be in the offline folder of Visual Studio, so NuGet has to tell the path. -->
+  <Target Name="PrintToolsPath">
+    <Message Importance="high" Text="$(PkgMicrosoft_Windows_SDK_BuildTools)/bin/10.0.26100.0/x64" />
+  </Target>
+
+</Project>

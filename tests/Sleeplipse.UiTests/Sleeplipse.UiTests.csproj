@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Drives the real app on a real desktop: Windows only, and hands off the mouse meanwhile. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RollForward>Major</RollForward>
+    <RootNamespace>Sleeplipse.UiTests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <App>../../src/Sleeplipse/</App>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- UI Automation and Windows Forms -->
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- The build with test hooks, see src/Sleeplipse/Testing. It never turns the PC off. -->
+  <ItemGroup>
+    <ProjectReference Include="$(App)Sleeplipse.csproj" AdditionalProperties="TestHooks=true"
+                      ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" />
+    <Content Include="$(App)bin/TestHooks/net472/Sleeplipse.exe" Link="App/Sleeplipse.exe" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="$(App)Platform/ISpeaker.cs;$(App)Platform/Speaker.cs" LinkBase="App" />
+  </ItemGroup>
+
+</Project>
