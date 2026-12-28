@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- build.ps1 fills in the names in {braces}. -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap7="http://schemas.microsoft.com/appx/manifest/uap/windows10/7"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap7 rescap">
+
+  <Identity Name="{IdentityName}" Publisher="{Publisher}" Version="{Version}" ProcessorArchitecture="neutral" />
+
+  <Properties>
+    <DisplayName>Sleeplipse</DisplayName>
+    <PublisherDisplayName>{PublisherName}</PublisherDisplayName>
+    <Description>Sleep timer for Windows</Description>
+    <Logo>Images\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!-- Windows 10 1809 is the first version that tells programs what is playing. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <!-- The same as in src/Sleeplipse/Localization/Languages; the first one is the default. -->
+  <Resources>
+{Languages}
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="Sleeplipse.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="Sleeplipse"
+        Description="Sleep timer for Windows"
+        BackgroundColor="#1B1E25"
+        Square150x150Logo="Images\Square150x150Logo.png"
+        Square44x44Logo="Images\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Images\Wide310x150Logo.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- What is playing, for "Turn off when it ends" -->
+    <uap7:Capability Name="globalMediaControl" />
+    <!-- An ordinary desktop program: turning the PC off is impossible in the sandbox of the Store. -->
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>

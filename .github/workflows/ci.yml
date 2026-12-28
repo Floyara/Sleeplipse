@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build the exe and the Store package
+        run: ./build.ps1 -Msix
+
+      - name: Logic tests
+        run: dotnet test tests/Sleeplipse.Tests
+
+      - name: UI tests
+        if: ${{ !cancelled() }}
+        run: dotnet test tests/Sleeplipse.UiTests --logger "console;verbosity=normal"
+
+      - name: The package installs and starts
+        if: ${{ !cancelled() }}
+        shell: powershell
+        run: |
+          reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock /v AllowDevelopmentWithoutDevLicense /t REG_DWORD /d 1 /f
+          Add-AppxPackage -Register artifacts/package/AppxManifest.xml
+          $family = (Get-AppxPackage Sleeplipse.Dev).PackageFamilyName
+          Start-Process "shell:AppsFolder\$family!App"
+          for ($i = 0; $i -lt 30; $i++) {
+            Start-Sleep 1
+            $app = Get-Process Sleeplipse -ErrorAction SilentlyContinue
+            if ($app -and $app.MainWindowTitle -eq 'Sleeplipse') { "Started from $($app.Path)"; $app | Stop-Process; exit 0 }
+          }
+          throw 'The packaged app shows no window'
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: Sleeplipse
+          path: |
+            artifacts/Sleeplipse.exe
+            artifacts/Sleeplipse.msix
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: screenshots
+          path: artifacts/screenshots
+          retention-days: 14

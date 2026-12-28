@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Every Windows 10 (1809 and later) and 11 has .NET Framework 4.7.2, so the exe is small and needs nothing else. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <RootNamespace>Sleeplipse</RootNamespace>
+    <AssemblyTitle>Sleeplipse</AssemblyTitle>
+    <Description>Sleep timer for Windows</Description>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <GenerateSupportedRuntime>false</GenerateSupportedRuntime>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- No pdb file, and no paths of the build machine in the exe. -->
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+
+  <!-- For the UI tests, see Testing/TestHooks.cs. -->
+  <PropertyGroup Condition="'$(TestHooks)' == 'true'">
+    <DefineConstants>$(DefineConstants);TEST_HOOKS</DefineConstants>
+    <OutputPath>bin/TestHooks/</OutputPath>
+    <IntermediateOutputPath>obj/TestHooks/</IntermediateOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <!-- Only descriptions of Windows functions for MediaReader; nothing of it gets into the exe. -->
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.17763.1000" PrivateAssets="all" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Windows.Forms" />
+    <EmbeddedResource Include="Localization/Languages/*.json" LogicalName="Sleeplipse.Languages.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>

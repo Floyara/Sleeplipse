@@ -1,0 +1,3 @@
+[*.cs]
+# Names of tests are sentences.
+dotnet_diagnostic.CA1707.severity = none

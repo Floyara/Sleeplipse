@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The logic without Windows: these tests run on any system. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>Major</RollForward>
+    <RootNamespace>Sleeplipse.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <App>../../src/Sleeplipse/</App>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="$(App)Core/*.cs" LinkBase="App" />
+    <Compile Include="$(App)App/Format.cs" LinkBase="App" />
+    <Compile Include="$(App)Drawing/ColorMath.cs;$(App)Drawing/Palette.cs;$(App)Drawing/Palettes.cs" LinkBase="App" />
+    <Compile Include="$(App)Localization/Strings.cs" LinkBase="App" />
+    <Compile Include="$(App)Platform/ISpeaker.cs;$(App)Platform/VolumeFader.cs" LinkBase="App" />
+    <EmbeddedResource Include="$(App)Localization/Languages/*.json" LogicalName="Sleeplipse.Languages.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+</Project>
